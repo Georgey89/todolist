@@ -1,0 +1,102 @@
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; /* Prevents container from touching screen edges */
+}
+
+.app-container {
+  background: white;
+  width: 100%;
+  max-width: 450px; /* Desktop width */
+  padding: 2rem;
+  border-radius: 24px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+button {
+  background: #4db6ac;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+/* Responsiveness: Adjust for screens smaller than 480px */
+@media (max-width: 480px) {
+  .app-container {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+  
+  h2 { font-size: 1.5rem; }
+  
+  input { font-size: 0.9rem; }
+  
+  button#addBtn { padding: 10px 15px; }
+}
+
+.input-group {
+  display: flex;
+  background: #f0f2f5;
+  border-radius: 12px;
+  padding: 5px;
+  border: 1px solid #e0e0e0;
+}
+
+input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 12px;
+  outline: none;
+  min-width: 0; /* Important for flexbox responsiveness */
+}
+
+/* Task Item Styling with Overflow Fix */
+li {
+  background: #fff;
+  margin-bottom: 10px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #eee;
+  gap: 12px; 
+}
+
+.task-text {
+  flex: 1;
+  word-break: break-word; /* The overflow fix */
+  line-height: 1.4;
+  color: #444;
+}
+
+.completed .task-text {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* Clear All Button */
+#clearBtn {
+  width: 100%;
+  margin-top: 20px;
+  background: transparent;
+  color: #888;
+  border: 1px dashed #ccc;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+#clearBtn:hover {
+  color: #ff5252;
+  border-color: #ff5252;
+  background: #fff5f5;
+}
